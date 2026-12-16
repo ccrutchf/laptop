@@ -213,6 +213,10 @@ msi-flatpaks:
     # SNES emulator
     com.snes9x.Snes9x:
       source: flathub
+    # GameCube / Wii emulator. Twilight Princess practice ISOs come from `tpgz-patch`
+    # (pkgs/tpgz, on the MSI's PATH via hosts/chris-msi).
+    org.DolphinEmu.dolphin-emu:
+      source: flathub
 
 # e4e-data-management via pipx (CLI: `origin`). Linux x86_64 wheel from the v0.6.1
 # release; not on PyPI. pipx comes from Nix on the activation PATH.
