@@ -138,6 +138,6 @@ General rules for this machine:
 
 ## CI
 
-`.github/workflows/flake.yml` validates every host on every push/PR: the NixOS hosts and the `chris@crostini` home config are evaluated (a full system build is multi-GB — too big for hosted runners), chris-msi's locally patched nvidia-open is built (a patch that stops applying fails at build time, not eval), and the darwin host is built on a macOS runner. The darwin job requires the `dependency-manager` darwin output to be published + locked here.
+`.github/workflows/flake.yml` validates every host on every push/PR: the NixOS hosts and the `chris@crostini` home config are evaluated (a full system build is multi-GB — too big for hosted runners), and the darwin host is built on a macOS runner. The darwin job requires the `dependency-manager` darwin output to be published + locked here.
 
 `.github/workflows/update-flake-lock.yml` runs weekly (and on demand): `nix flake update`, then all of `flake.yml` against the new lock (it's a reusable workflow taking a `lock-artifact`), then a push of the lock to main only if everything passed. No PR and no PAT: it pushes with its own token, which is fine because main is unprotected and the exact tree was just checked. This is the feed `my.autoUpgrade` pulls from.

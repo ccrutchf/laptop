@@ -16,6 +16,19 @@
     (final: prev: {
       pipx = prev.pipx.overridePythonAttrs (old: { doCheck = false; });
 
+      # alvr builds its own ffmpeg 6.0 (pkgs/by-name/al/alvr/ffmpeg.nix), and
+      # ffmpeg 6.0's libsvtav1 wrapper doesn't compile against svt-av1 4.x
+      # (enable_adaptive_quantization is gone, svt_av1_enc_init_handle takes 2 args).
+      # ALVR encodes on the GPU (NVENC/VAAPI) and never uses the software SVT-AV1
+      # encoder, so build that private ffmpeg without it. It's the same ffmpeg.nix,
+      # handed an ffmpeg_6 with SVT-AV1 off. Drop once nixpkgs' alvr builds again.
+      alvr = prev.alvr.override {
+        ffmpeg-alvr = final.callPackage "${prev.path}/pkgs/by-name/al/alvr/ffmpeg.nix" {
+          ffmpeg_6 = prev.ffmpeg_6.override { withSvtav1 = false; };
+          alvr = prev.alvr;
+        };
+      };
+
       # cantarell-fonts 0.311 — its variable-font build autohints Cantarell-VF.otf
       # with afdko 5.0.1's otfautohint, which regressed and now exits 1 (an empty
       # "ERROR:") on the Cyrillic Ef even though the recipe already --exclude-glyphs
