@@ -213,8 +213,8 @@ msi-flatpaks:
     # SNES emulator
     com.snes9x.Snes9x:
       source: flathub
-    # GameCube / Wii emulator. Twilight Princess practice ISOs come from `tpgz-patch`
-    # (pkgs/tpgz, on the MSI's PATH via hosts/chris-msi).
+    # GameCube / Wii emulator. Twilight Princess practice ISOs come from `tpgz-patch`,
+    # packaged in the loz-tp_barrier-skip repo's flake (`nix run .#tpgz-patch`).
     org.DolphinEmu.dolphin-emu:
       source: flathub
 
