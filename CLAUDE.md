@@ -45,6 +45,7 @@ home/
   claude-backup.nix               hourly ~/.claude snapshot to Nextcloud (systemd timer / launchd agent)
   git-wip.nix                     per-minute git-wip sync (systemd timer / launchd agents) + starship marker
 pkgs/git-wip/                     git-wip: unfinished work follows you between machines (bundles via Nextcloud)
+pkgs/qualcomm-launcher/           Qualcomm Launcher (.deb repackaged; uses nixpkgs qdl) for flashing Qualcomm dev kits (chris-msi only)
 packages.yaml                     non-Nix packages, per-platform blocks, reconciled by depend
 ```
 

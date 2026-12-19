@@ -164,7 +164,10 @@
   #
   # Second rule: give the logged-in user access to Qualcomm boards in EDL/9008
   # mode (05c6:9008) so `qdl` can flash them without root. Rubik Pi 3 enumerates
-  # here once switched into Emergency Download mode.
+  # here once switched into Emergency Download mode. The other product IDs are the
+  # rest of what Qualcomm Launcher's .deb installs: crash-dump mode (900e) and the
+  # boards' ADB modes. (Its blanket Google 18d1 rule is left out: systemd's uaccess
+  # rules already cover adb/fastboot.)
   # Third rule: let wheel drive the msi-ec fan knobs without sudo, so `fan-turbo`
   # and `fan-auto` are plain commands. MODE=/GROUP= do not apply to a platform
   # device's attribute files, so chgrp/chmod them directly — the same idiom the
@@ -172,7 +175,7 @@
   # up; the raw EC is untouched, and wheel could already reach them via sudo.
   services.udev.extraRules = ''
     ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x8086", ATTR{device}=="0x9a21", ATTR{power/control}="on"
-    SUBSYSTEM=="usb", ATTR{idVendor}=="05c6", ATTR{idProduct}=="9008", MODE="0660", TAG+="uaccess"
+    SUBSYSTEM=="usb", ATTR{idVendor}=="05c6", ATTR{idProduct}=="9008|900e|9135|4ee7|d002", MODE="0660", TAG+="uaccess"
     ACTION=="add|change", SUBSYSTEM=="platform", KERNEL=="msi-ec", RUN+="${pkgs.coreutils}/bin/chgrp wheel /sys/%p/shift_mode /sys/%p/fan_mode /sys/%p/cooler_boost", RUN+="${pkgs.coreutils}/bin/chmod g+w /sys/%p/shift_mode /sys/%p/fan_mode /sys/%p/cooler_boost"
     SUBSYSTEM=="thunderbolt", ATTR{vendor}=="0x1d3", ATTR{device}=="0x708", TAG+="systemd", ENV{SYSTEMD_ALIAS}="/dev/tbdock", ENV{SYSTEMD_WANTS}+="dock-performance.service"
   '';
@@ -336,6 +339,7 @@
     pciutils          # lspci
     ddcutil           # monitor DDC/CI control (see monitor-audio-full-scale)
     opencode          # terminal AI coding agent (VSCode side: msi-vscode in packages.yaml)
+    (callPackage ../../pkgs/qualcomm-launcher { })  # Qualcomm Launcher: flash OS images onto Qualcomm dev kits (Rubik Pi 3)
     # Fan control (msi-ec). See the msi_ec block near the top of this file.
     (writeShellScriptBin "fan-turbo" ''
       set -eu
