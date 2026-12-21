@@ -16,7 +16,8 @@
 # (nix store prefetch-file <url>).
 { lib, stdenv, fetchurl, dpkg, autoPatchelfHook, makeShellWrapper, wrapGAppsHook3
 , alsa-lib, at-spi2-atk, at-spi2-core, cairo, cups, dbus, expat, glib, gtk3, libgbm
-, libdrm, libxkbcommon, nspr, nss, pango, systemd, xorg
+, libdrm, libxkbcommon, nspr, nss, pango, systemd
+, libx11, libxcomposite, libxdamage, libxext, libxfixes, libxrandr, libxcb
 , qdl, libGL, libnotify, libsecret
 , libarchive, gzip, xz, gnutar, curl, coreutils
 }:
@@ -38,8 +39,8 @@ stdenv.mkDerivation rec {
   buildInputs = [
     alsa-lib at-spi2-atk at-spi2-core cairo cups dbus expat glib gtk3 libgbm libdrm
     libxkbcommon nspr nss pango systemd stdenv.cc.cc.lib
-    xorg.libX11 xorg.libXcomposite xorg.libXdamage xorg.libXext xorg.libXfixes
-    xorg.libXrandr xorg.libxcb
+    libx11 libxcomposite libxdamage libxext libxfixes
+    libxrandr libxcb
   ];
 
   unpackPhase = "dpkg-deb -x $src .";
