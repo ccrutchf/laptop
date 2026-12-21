@@ -216,6 +216,19 @@ in
     categories = [ "Utility" "Network" "FileTools" ];
   };
 
+  # OpenCode (chris-msi only, like the package). Two llama.cpp endpoints, both on
+  # loopback: `local` is this laptop's llama-server on :8080, whose model ids must
+  # match the presets in frontier-model's config/models.ini; `waiter` is KRG's
+  # llama-swap on waiter, reached through
+  # `ssh -N -L 11080:127.0.0.1:11080 waiter.ucsd.edu` (krg-infra docs/llm-server.md).
+  # `force` replaces the hand-made symlink this file took over from. To try an edit
+  # without a switch: OPENCODE_CONFIG=home/opencode.json opencode.
+  xdg.configFile."opencode/opencode.json" =
+    lib.mkIf (osConfig.networking.hostName == "chris-msi") {
+      source = ./opencode.json;
+      force = true;
+    };
+
   # Flatpak (1.16.x) can't parse NixOS's /etc/localtime symlink chain and NixOS
   # ships no /etc/timezone fallback, so every sandbox defaults to UTC and Electron
   # apps render timestamps in UTC. Inject the zone into all *user* flatpaks via a

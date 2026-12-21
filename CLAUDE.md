@@ -44,6 +44,8 @@ home/
   crostini.nix                    standalone HM for the Flex Linux container: common.nix + VSCode + UCSD VPN scripts + GPU shim + Synology FileStation + X11 workarounds for sommelier (not linux.nix)
   claude-backup.nix               hourly ~/.claude snapshot to Nextcloud (systemd timer / launchd agent)
   git-wip.nix                     per-minute git-wip sync (systemd timer / launchd agents) + starship marker
+  opencode.json                   OpenCode config, linked into ~/.config/opencode by linux.nix on chris-msi only:
+                                  `local` (this laptop's llama-server, :8080) + `waiter` (KRG's, via an SSH tunnel on :11080)
 pkgs/git-wip/                     git-wip: unfinished work follows you between machines (bundles via Nextcloud)
 pkgs/qualcomm-launcher/           Qualcomm Launcher (.deb repackaged; uses nixpkgs qdl) for flashing Qualcomm dev kits (chris-msi only)
 packages.yaml                     non-Nix packages, per-platform blocks, reconciled by depend

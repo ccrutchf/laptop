@@ -1,0 +1,206 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "local": {
+      "name": "Local (llama-server)",
+      "package": "@ai-sdk/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8080/v1",
+        "timeout": false,
+        "headerTimeout": false,
+        "chunkTimeout": false
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content",
+        "streamUsage": true
+      },
+      "models": {
+        "qwen3.8-27b": {
+          "name": "Qwen3.8 27B (local)",
+          "capabilities": {
+            "tools": true,
+            "temperature": true,
+            "reasoning": {
+              "supported": true,
+              "toggle": true,
+              "effort": [
+                "low",
+                "medium",
+                "xhigh"
+              ]
+            },
+            "input": [
+              "text",
+              "image"
+            ]
+          },
+          "limit": {
+            "context": 65536,
+            "output": 32768
+          }
+        },
+        "qwen3.6-35b-a3b": {
+          "name": "Qwen3.6 35B-A3B (local, fast)",
+          "capabilities": {
+            "tools": true,
+            "temperature": true,
+            "reasoning": {
+              "supported": false
+            }
+          },
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "qwen4-35b-a3b": {
+          "name": "Qwen4 35B-A3B (local, fast, vision)",
+          "capabilities": {
+            "tools": true,
+            "temperature": true,
+            "reasoning": {
+              "supported": true,
+              "toggle": true,
+              "effort": [
+                "low",
+                "high",
+                "xhigh"
+              ]
+            },
+            "input": [
+              "text",
+              "image"
+            ]
+          },
+          "limit": {
+            "context": 65536,
+            "output": 32768
+          }
+        },
+        "qwen4-35b-a3b-gpu": {
+          "name": "Qwen4 35B-A3B GPU (local, fast, vision; unload the 27B first)",
+          "capabilities": {
+            "tools": true,
+            "temperature": true,
+            "reasoning": {
+              "supported": true,
+              "toggle": true,
+              "effort": [
+                "low",
+                "high",
+                "xhigh"
+              ]
+            },
+            "input": [
+              "text",
+              "image"
+            ]
+          },
+          "limit": {
+            "context": 65536,
+            "output": 32768
+          }
+        },
+        "gemma-4-26b-a4b": {
+          "name": "Gemma 4 26B-A4B (local, fast, vision)",
+          "capabilities": {
+            "tools": true,
+            "temperature": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            }
+          },
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "inkling-2-mini-gpu": {
+          "name": "Inkling 2 Mini (local, fast, vision; unload the 27B first)",
+          "capabilities": {
+            "tools": true,
+            "temperature": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            }
+          },
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        }
+      }
+    },
+    "waiter": {
+      "name": "waiter (KRG, over the SSH tunnel)",
+      "package": "@ai-sdk/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:11080/v1",
+        "timeout": false,
+        "headerTimeout": false,
+        "chunkTimeout": false
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content",
+        "streamUsage": true
+      },
+      "models": {
+        "glimmer": {
+          "name": "Muse Glimmer 1.5 30B (waiter)",
+          "capabilities": {
+            "tools": true,
+            "temperature": true,
+            "reasoning": {
+              "supported": true,
+              "toggle": true,
+              "effort": [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "input": [
+              "text",
+              "image"
+            ]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          }
+        },
+        "nano": {
+          "name": "Mistral 5 Nano 95B-A7B (waiter, evaluation only; unloads glimmer)",
+          "capabilities": {
+            "tools": true,
+            "temperature": true,
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            },
+            "input": [
+              "text",
+              "image"
+            ]
+          },
+          "limit": {
+            "context": 786432,
+            "output": 32768
+          }
+        }
+      }
+    }
+  },
+  "model": "waiter/nano"
+}
