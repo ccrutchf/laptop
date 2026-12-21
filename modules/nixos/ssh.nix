@@ -53,7 +53,9 @@ let
 
       for known in ${escapeShellArgs (map toLower cfg.homeGatewayMacs)}; do
         if [ "$mac" = "$known" ]; then
-          iptables -A ssh-home -i "$dev" -p tcp --dport ${toString cfg.port} -j nixos-fw-accept
+          for port in ${concatMapStringsSep " " toString ([ cfg.port ] ++ cfg.homeLanTcpPorts)}; do
+            iptables -A ssh-home -i "$dev" -p tcp --dport "$port" -j nixos-fw-accept
+          done
           break
         fi
       done
@@ -79,6 +81,17 @@ in {
         moving to any other network closes it again. Case-insensitive. Re-derive
         with `ip neigh show "$(ip -4 route show default | awk '{print $3; exit}')"`
         after replacing the router.
+      '';
+    };
+
+    homeLanTcpPorts = mkOption {
+      type = types.listOf types.port;
+      default = [ ];
+      description = ''
+        Other TCP ports opened by the same gate as sshd: only on an interface whose
+        default gateway is in homeGatewayMacs, closed everywhere else. For services
+        that must never be reachable off the home LAN (see harness-remote.nix).
+        Not opened on vpnInterfaces.
       '';
     };
 

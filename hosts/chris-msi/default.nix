@@ -18,6 +18,7 @@
       ../../modules/nixos/backups.nix
       ../../modules/nixos/ssh.nix
       ../../modules/nixos/remote-desktop.nix
+      ../../modules/nixos/harness-remote.nix
       ../../modules/nixos/multihoming.nix
       ../../modules/nixos/auto-upgrade.nix
       ../../modules/nixos/auto-timezone.nix
@@ -32,7 +33,8 @@
   my.ssh.enable          = true;   # sshd, opened only on the home LAN (see module)
   my.ssh.homeGatewayMacs = [ "24:5a:4c:12:f9:25" ];  # the home router; re-derive if it is replaced
   my.remoteDesktop.enable = true;  # RDP remote LOGIN via GDM handover; no firewall hole (see module)
-  my.multihoming.enable  = true;   # dock + Wi-Fi both sit in 192.168.1.0/24 (see module)
+  my.harnessRemote.enable = true;  # phone control of Claude Code/OpenCode sessions; port open on the home LAN only (see module)
+  my.multihoming.enable  = true;  # dock + Wi-Fi both sit in 192.168.1.0/24 (see module)
   my.autoUpgrade.enable  = true;   # daily build of GitHub main for next boot; pauses on local builds (see module)
   my.autoTimezone.enable = true;   # time zone follows geoclue location; last zone kept across boots (see module)
 
