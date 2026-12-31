@@ -141,6 +141,10 @@ in {
         "/etc/ssh/ssh_host_ed25519_key.pub"
         "/etc/ssh/ssh_host_rsa_key"
         "/etc/ssh/ssh_host_rsa_key.pub"
+        "/etc/ssh/ssh_host_mldsa44_ed25519_key"
+        "/etc/ssh/ssh_host_mldsa44_ed25519_key.pub"
+        "/etc/ssh/ssh_host_ecdsa_nistp384_key"
+        "/etc/ssh/ssh_host_ecdsa_nistp384_key.pub"
       ];
     };
   };

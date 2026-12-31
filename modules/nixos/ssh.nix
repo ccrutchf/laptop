@@ -122,19 +122,29 @@ in {
         PermitRootLogin = "no";              # root's hashedPassword is "!" and it has no keys
         AllowUsers = [ "chris" ];
         X11Forwarding = false;
+
+        # Post-quantum hybrids only: drops the module default's classical
+        # fallbacks (curve25519, DH group exchange). Clients need OpenSSH >= 9.0.
+        KexAlgorithms = [
+          "mlkem768x25519-sha256"
+          "sntrup761x25519-sha512"
+          "sntrup761x25519-sha512@openssh.com"
+        ];
       };
     };
 
-    # Host keys: the module's defaults (rsa4096 + ed25519 under /etc/ssh) are
-    # exactly the four paths modules/nixos/impermanence.nix already persists, so
+    # Host keys: the module's defaults (rsa4096, ed25519, mldsa44-ed25519 and
+    # ecdsa-p384 under /etc/ssh) are exactly the paths modules/nixos/impermanence.nix already persists, so
     # the host identity survives the root wipe. impermanence links those paths as
     # SYMLINKS into /persist, which matters: sshd-keygen only `rm -f`s a key path
     # that is not a symlink, so generation writes through to /persist instead of
     # failing on the ephemeral root. Don't convert those entries to bind mounts.
 
-    # The Nextcloud-synced user key (~/.ssh/id_ed25519), which is present on every
-    # personal machine — the same identity sops derives its age key from.
+    # ML-DSA-44 + Ed25519 hybrid (post-quantum) first. The plain Ed25519 key stays
+    # until every client that logs in here has the hybrid key and OpenSSH >= 10.6;
+    # then delete that line.
     users.users.chris.openssh.authorizedKeys.keys = [
+      "ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkAAAVAHgAhA6lBHvTf/wPSgtO8A/qANK1aA/496LHRWGt7AjTXFynE6egFDLvR18ba9QTbiyh6JHuvCdUXttRJc/i2bbeHOILfzVvsD+WElM31gTCjIpRrxl37Qxri/Q/dv5OE97+mrjcp+zFVVGpA1PsUPLntikppvNHRgBnwLO+Xxa5sfXGjCjtWsUNQl51CVnobcjqbmMxpxG7f27FLGnihqQIW1cNcQK9dswIo+DxsRkYUIT5AKjrv3K5iZ+lH8tqTt6Up+3ZaRkX7FQ5cpmJZ3ICKw3ch4AGu4NdLIYIeoeho/VnbKuTvzm027Wnqpu4Sn3T37DrhWb1n5WnReU25RWoccqWF6XW+fpfb0PWzgjmpWtE4g11lJFfGgFt6pWsACBR2qzZ5BlCDZAEbM7hasw1Er0TZ/CQWRqeFA+XsKxmhc3+aaWFSiFGJuN3qNWS0wGlHuNx/g8ed5fp9nxzEVS9mTt5mi5WoBC52Wcdh3sMGGEsd6Hsyr/nor90QM7W/CZKUOvlySKoygK2K4nTWBR3E+jVI8PoUm02PvrXxZyZdJyw6cl0GZY9ZkYf8OE4wK2+/WoJncYitvxWi7UnwZKXua+6lPdtpIgg+ZhE1PKmMUqbG/PEboXGZliaKtI++hpci7QqqhAdJ1o1U/VT9V03e58XTy4RgyfKUPcMgjZs+LKGGkaylG+wc7EH6A3D+4xpumGe2lpAqsqaxpHwz0cZveI/19J82OFh8OnGMDMZHiJXxu6lrOY7rkTxCjfFy4vyMOHXp9wfIlYtjX7cttnSSQ+Cm1an/1NdfS5P47ic9ToILzbzXwhus7BgrN+fCUcZz5e0DahxihXjBdWTWE+HLZdjdBL1eJKrKfoLlWrPMZlfaVYiLOcCLd0KqmtYw9s2g1uMR0ZmqEy9mLg8cH3/AHwKamTCRb39f/9soU4I8nTKO8KuxfJ5FWKkjYBDhurcMKfUqL/XX7c/NSDjpT2gyidxOTaqidw8ItvXyKWuFMdGtdxLSYp3U1YP7Mza1FPyjrLrYo96sxOikvjbil8M504WqQE1i60JEh3QO5s7NbdhzRenrMPSWKAYMo+aMvjVY4ucEdEl0Pl/zBRLghaSc5XUCVbPzUMMlkS1ZO2kxv8lkLJEka6dRPC54yR2cInfIs9P7VFuKx6j6WAHTWlVwYt7sz2opmt7AlXNxduuQrmORcFqAYtwrLASsPNuIWUpuF8P5jbE7FyfN44oOkahkx6eelxeLgo0QZx+gIz9/gzmRMR5RD1iUgILw0cLZPbMIr27xjfezd+PVDATXw+qEnvZiLGtIdrQPbyOxe/9rNrPNGKzVFnWCJ3NDzHxdTa0pl8Ug78Dj2NAk/hAaTRmwZqMqOLEB0woYHLPRUVuqqDNisc+D7ay1Z+sXAObtyt8lteV+88oVQXnBGJLfoRXYU/OXFdlievYisDGW7JOoj7WVnMqsEaaXBWkUNZ5rBjy5TQwo5eSSWkkQVzi4F1SkWoMYnt+uLj4Uq+1qx25ZHYIeJU6dAIHSiUDkLKIcb6NgvxhR1+TJVrE0eDIsM/w6IJX4+FEWv11itqP2M+VFDME3gh8DPg18IeCBMw/pPK4Gxougyw+8dRorp7EaOEX/kTbCXhAdh29GUYYfhMAvkmBGSp3YyjjU6K2ijzZ/ikRJYLZ627Dg1STLclx7Dtrdxw/BWLeKXE27CYyHkKUH9BB9aGyWTAcSSJ/2V63mVAl+pC+XlmvsLVCI+zMzp8WoAzpCJwccaf1+bJ6fDSBel99XaKQwLcG8G6lNOWQc chris@chris-msi"
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF2Z7LbaDPTNkdnuvFivXTUx8X9gU0ZyWrrYBH7KSmG3 chris@chris-laptop"
     ];
 
