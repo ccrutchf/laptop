@@ -155,6 +155,7 @@ in
     keepass
     jetbrains-toolbox  # JetBrains IDE manager; IDEs it installs run via nix-ld
     papers             # GNOME Document Viewer (ex-Evince) — PDF reader
+    archipelago        # multi-game randomizer: launcher, clients, generator, server (no Flatpak exists)
 
     # System monitor (CPU/GPU/RAM/disk/net). From Nix, NOT Flathub: the Flatpak runs
     # its `magpie` gatherer on the HOST via flatpak-spawn, where the glibc build cannot
@@ -184,6 +185,7 @@ in
       "x-scheme-handler/about" = "app.zen_browser.zen.desktop";
       "x-scheme-handler/unknown" = "app.zen_browser.zen.desktop";
       "application/pdf" = "org.gnome.Papers.desktop";
+      "application/x-apworld" = "archipelago.desktop";  # Archipelago's Install APWorld (see below)
     } // (
       # VLC (the org.videolan.VLC flatpak) as default video player, over the common
       # container MIME types. It also registers many audio types, but leave those to
@@ -215,6 +217,30 @@ in
     terminal = false;
     categories = [ "Utility" "Network" "FileTools" ];
   };
+
+  # Archipelago: open .apworld files with the launcher, which routes them to its
+  # "Install APWorld" component (copies into ~/.local/share/Archipelago/custom_worlds).
+  # nixpkgs' archipelago.desktop has no MimeType and no %f, so shadow it by the same
+  # name and define the type (the archive is a zip, so match the extension first).
+  xdg.desktopEntries.archipelago = {
+    name = "Archipelago";
+    comment = "Multi-game randomizer launcher";
+    exec = "archipelago %f";
+    icon = "archipelago";
+    terminal = false;
+    categories = [ "Game" ];
+    mimeType = [ "application/x-apworld" ];
+  };
+  xdg.dataFile."mime/packages/archipelago-apworld.xml".text = ''
+    <?xml version="1.0" encoding="UTF-8"?>
+    <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+      <mime-type type="application/x-apworld">
+        <comment>Archipelago world</comment>
+        <sub-class-of type="application/zip"/>
+        <glob pattern="*.apworld" weight="80"/>
+      </mime-type>
+    </mime-info>
+  '';
 
   # OpenCode (chris-msi only, like the package). Two llama.cpp endpoints, both on
   # loopback: `local` is this laptop's llama-server on :8080, whose model ids must
