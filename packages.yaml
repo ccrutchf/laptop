@@ -34,6 +34,8 @@ vscode-extensions:
       dependencies: [visual-studio-code]
     github.vscode-github-actions:
       dependencies: [visual-studio-code]
+    openai.chatgpt:   # Codex (the ID predates the name)
+      dependencies: [visual-studio-code]
     rust-lang.rust-analyzer:
       dependencies: [visual-studio-code]
     swiftlang.swift-vscode:

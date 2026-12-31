@@ -57,7 +57,7 @@ packages.yaml                     non-Nix packages, per-platform blocks, reconci
 ## Package management — know the layer AND the platform
 
 1. **System packages** → `environment.systemPackages` in `hosts/chris-msi/default.nix` (NixOS) — CLIs, drivers, system tools.
-2. **Cross-platform user CLIs** → `home.packages` in `home/common.nix` (shared by both hosts: `gh`, `claude-code`, `uv`, `depend`).
+2. **Cross-platform user CLIs** → `home.packages` in `home/common.nix` (shared by both hosts: `gh`, `claude-code`, `codex`, `uv`, `depend`).
 3. **Host-specific GUI/desktop** → `home.packages` in `home/linux.nix` (vscode, android-studio, keepass, GNOME bits) or `home/darwin.nix` (the Synology FileStation GUI and CLI).
 4. **Non-Nix packages** → `packages.yaml`, reconciled by `depend`. On Linux: Flatpaks, VSCode/browser extensions, pipx (blocks scoped `platform: linux`). On macOS: Homebrew `brew`/`cask` + Mac App Store `mas` (the `platform: osx` block).
 

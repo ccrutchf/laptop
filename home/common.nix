@@ -106,6 +106,7 @@ in
   home.packages = with pkgs; [
     gh
     claude-code
+    codex           # OpenAI Codex CLI
     uv
     depend
     texliveMedium   # latexmk/pdflatex/xelatex for LaTeX Workshop (packages.yaml); ~2.5 GiB
