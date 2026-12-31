@@ -1,14 +1,14 @@
 # sops creation rules — encrypts secrets/secrets.yaml to the recipients below.
 #
-# The age identity is derived from the SSH ed25519 key synced via Nextcloud
-# (ssh-to-age), so every personal machine can decrypt and a reinstall doesn't
-# lose the key. Generate the public recipient once and paste it below:
-#     ssh-to-age < ~/.ssh/id_ed25519.pub
+# The age identity is a native post-quantum key (ML-KEM-768 + X25519) in ~/.ssh,
+# which Nextcloud syncs, so every personal machine can decrypt and a reinstall
+# doesn't lose it. Generate it once and paste the recipient (age1pq1...) below:
+#     age-keygen -o ~/.ssh/age-pq.txt && age-keygen -y ~/.ssh/age-pq.txt
 # then create/edit the secrets file:
-#     sops secrets/secrets.yaml
+#     SOPS_AGE_KEY_FILE=~/.ssh/age-pq.txt sops secrets/secrets.yaml
 # (add `restic/password` and `restic/rclone-conf` — see secrets/README.md.)
 keys:
-  - &chris age1REPLACE_WITH_SSH_TO_AGE_PUBKEY
+  - &chris age1pq1REPLACE_WITH_AGE_KEYGEN_Y_OUTPUT
 creation_rules:
   - path_regex: secrets/secrets\.yaml$
     key_groups:

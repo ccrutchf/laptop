@@ -12,8 +12,8 @@ touched** — disko only references the 2TB by-id.
       restic isn't set up yet, so this is the only safety net for `~/Repos`.
 - [ ] **Back up `~/.claude`** to Nextcloud — just `CLAUDE.md` + `memory/` (the
       rebuild plan lives there), NOT the whole tree (it holds transcripts + auth).
-- [ ] **Confirm the SSH key is in Nextcloud** — it's the sops/age identity *and*
-      the commit-signing key.
+- [ ] **Confirm the SSH key is in Nextcloud** — it's the commit-signing
+      key. Same for the sops/age identity, `~/.ssh/age-pq.txt`, if backups are on.
 - [ ] **Windows BitLocker recovery key handy** — Secure Boot will prompt once.
 - [ ] De-risk: on the CURRENT machine, `nixos-rebuild build --flake .#chris-msi`
       (and `nix flake lock`) so eval/build errors surface while it still works.
@@ -53,8 +53,8 @@ sudo nixos-install --no-root-passwd --flake /path/to/repo#chris-msi   # root is 
   sudo systemd-cryptenroll --tpm2-device=auto \
     /dev/disk/by-id/nvme-Samsung_SSD_990_EVO_Plus_2TB_S7U6NJ0Y432453X-part2
   ```
-- [ ] **Restore the SSH key** from Nextcloud to `~/.ssh/id_ed25519` (needed for
-      sops decryption + commit signing).
+- [ ] **Restore the SSH key** from Nextcloud to `~/.ssh/id_ed25519` (commit signing),
+      and `~/.ssh/age-pq.txt` if backups are on (sops decryption).
 - [ ] **Hibernation resume offset:**
   ```sh
   sudo btrfs inspect-internal map-swapfile -r /swap/swapfile
@@ -62,7 +62,7 @@ sudo nixos-install --no-root-passwd --flake /path/to/repo#chris-msi   # root is 
   Set `my.hibernation.resumeOffset` in `hosts/chris-msi/default.nix` (the option
   lives in `modules/nixos/hibernation.nix`), then rebuild.
 - [ ] **sops / restic:** add your recipient to `.sops.yaml`
-      (`ssh-to-age < ~/.ssh/id_ed25519.pub`), create `secrets/secrets.yaml`
+      (`age-keygen -y ~/.ssh/age-pq.txt`), create `secrets/secrets.yaml`
       (see `secrets/README.md`), set `my.backups.enable = true;`, rebuild, then
       `systemctl status restic-backups-repos` to confirm the first run.
 - [ ] **junkyard-boot-img:** `chattr +C ~/Repos/school/krg/junkyard/junkyard-boot-img/boot`

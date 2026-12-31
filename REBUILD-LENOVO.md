@@ -28,9 +28,9 @@ discrete GPU. It stays the shared couch machine: two accounts, `chris` and
 - [ ] **Chris's Linux container.** Repos travel via GitHub and git-wip (check
       `git wip status` shows *in sync* for each, with Nextcloud up); copy anything
       else in the container's `~` that isn't in a repo or Nextcloud.
-- [ ] **Confirm the SSH key is in Nextcloud** — it is the sops/age identity *and*
-      the commit-signing key, and it is what makes this machine able to decrypt
-      the same secrets as the others.
+- [ ] **Confirm the SSH key is in Nextcloud** — it is the commit-signing key.
+      Same for `~/.ssh/age-pq.txt` (the sops/age identity) once it exists: it is
+      what lets this machine decrypt the same secrets as the others.
 - [ ] De-risk from a working machine: `nixos-rebuild build --flake .#chris-lenovo`
       so eval errors surface before you are standing at an installer prompt.
 
@@ -108,8 +108,8 @@ sudo nixos-install --no-root-passwd --flake /tmp/laptop#chris-lenovo
       ```sh
       sudo systemd-cryptenroll --tpm2-device=auto /dev/disk/by-id/<the-nvme>-part2
       ```
-- [ ] **Restore the SSH key** from Nextcloud to `~/.ssh/id_ed25519` (sops
-      decryption + commit signing).
+- [ ] **Restore the SSH key** from Nextcloud to `~/.ssh/id_ed25519` (commit
+      signing), and `~/.ssh/age-pq.txt` if it exists (sops decryption).
 - [ ] **Enroll fingerprints, both of you** — each logged in as themselves:
       Settings → Users → Fingerprint Login (`services.fprintd.enable` is on).
       GNOME then uses it for login (and sudo, for chris).

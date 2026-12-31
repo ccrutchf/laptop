@@ -1,18 +1,19 @@
 # secrets/
 
 sops-nix encrypted secrets. The encrypted `secrets.yaml` is safe to commit; the
-**decryption key never lives here** — it's the age identity derived from the SSH
-key synced via Nextcloud (see `../.sops.yaml`). Keep this repo **private**.
+**decryption key never lives here** — it's the post-quantum age identity
+`~/.ssh/age-pq.txt`, synced via Nextcloud (see `../.sops.yaml`). Keep this repo **private**.
 
 ## One-time setup
 
-1. Put the age recipient in `../.sops.yaml`:
+1. Generate the key and put its recipient in `../.sops.yaml`:
    ```sh
-   ssh-to-age < ~/.ssh/id_ed25519.pub      # paste output over age1REPLACE_...
+   age-keygen -o ~/.ssh/age-pq.txt         # ML-KEM-768 + X25519; never commit this
+   age-keygen -y ~/.ssh/age-pq.txt         # paste output over age1pq1REPLACE_...
    ```
 2. Create the secrets file:
    ```sh
-   sops secrets/secrets.yaml
+   SOPS_AGE_KEY_FILE=~/.ssh/age-pq.txt sops secrets/secrets.yaml
    ```
    Add these two keys:
    ```yaml
@@ -32,6 +33,6 @@ key synced via Nextcloud (see `../.sops.yaml`). Keep this repo **private**.
 
 ## Bootstrap note (fresh install)
 
-sops can only decrypt once `~/.ssh/id_ed25519` is present, so restore that key
+sops can only decrypt once `~/.ssh/age-pq.txt` is present, so restore that key
 from Nextcloud **before** the first `switch` with backups enabled — otherwise the
 restic secrets won't materialize and the backup service will fail until they do.

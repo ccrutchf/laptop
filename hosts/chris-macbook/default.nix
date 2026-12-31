@@ -11,7 +11,7 @@
 #      Determinate, it does NOT manage flakes/daemon config for us, so nix-darwin
 #      owns the Nix installation here (nix.enable = true, below).
 #   2. Homebrew installed (depend shells out to `brew`/`mas`; it does not build them).
-#   3. ~/.ssh/id_ed25519 restored from Nextcloud (git signing; shared sops identity).
+#   3. ~/.ssh/id_ed25519 restored from Nextcloud (git signing).
 { config, lib, pkgs, inputs, ... }:
 
 {

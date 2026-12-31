@@ -9,8 +9,8 @@ environment is [`home/darwin.nix`](home/darwin.nix) (+ shared `home/common.nix`)
 ## 0. Before the wipe
 - [ ] **Sync all git repos** — uncommitted/stashed work, local-only branches.
 - [ ] **Confirm the SSH key is in Nextcloud** — `~/.ssh/id_ed25519` is the
-      sops/age identity *and* the git commit-signing key, shared with every
-      personal machine.
+      git commit-signing key, shared with every personal machine. Same for
+      `~/.ssh/age-pq.txt` (the sops/age identity) once it exists.
 - [ ] Note anything installed by hand you want to keep (it will be re-approved via
       `packages.yaml`, not migrated).
 
@@ -33,8 +33,8 @@ environment is [`home/darwin.nix`](home/darwin.nix) (+ shared `home/common.nix`)
       ```sh
       /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
       ```
-- [ ] **Restore the SSH key** from Nextcloud to `~/.ssh/id_ed25519` (git signing;
-      shared sops identity).
+- [ ] **Restore the SSH key** from Nextcloud to `~/.ssh/id_ed25519` (git signing),
+      and `~/.ssh/age-pq.txt` if it exists (shared sops identity).
 
 ## 3. First switch
 ```sh

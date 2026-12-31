@@ -50,8 +50,8 @@ hibernation) are simply **not** imported — WSL has no disk/boot/lid concerns.
 
 ### Bootstrap (future REBUILD-WINDOWS.md, WSL section)
 - [ ] `wsl --install`, import the NixOS-WSL tarball as the distro.
-- [ ] Restore the SSH key from Nextcloud to `~/.ssh/id_ed25519` (shared sops/age
-      identity + git signing key — same key as every other host).
+- [ ] Restore the SSH key from Nextcloud to `~/.ssh/id_ed25519` (git signing key,
+      same as every other host), and `~/.ssh/age-pq.txt` if it exists (sops/age identity).
 - [ ] `git clone` this repo, `sudo nixos-rebuild switch --flake .#chris-windows-wsl`.
 
 ## Strategy B — native Windows via `depend` + a `platform: windows` block

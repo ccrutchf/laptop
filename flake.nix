@@ -39,7 +39,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Secrets. age identity = ssh-to-age of the SSH key synced via Nextcloud, so
+    # Secrets. age identity = a post-quantum age key synced via Nextcloud, so
     # every personal machine can decrypt and a reinstall doesn't lose the key.
     sops-nix = {
       url = "github:Mic92/sops-nix";
