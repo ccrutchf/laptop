@@ -195,12 +195,15 @@
             ]
           },
           "limit": {
-            "context": 786432,
+            "context": 393216,
             "output": 32768
           }
         }
       }
     }
+  },
+  "compaction": {
+    "background": false
   },
   "model": "waiter/nano"
 }
